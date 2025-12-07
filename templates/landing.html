@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENOM - Precision Trading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --venom: #39FF14;
+            --venom-dim: rgba(57, 255, 20, 0.5);
+            --venom-glow: rgba(57, 255, 20, 0.15);
+            --black: #000;
+            --dark: #0a0a0a;
+            --gray-dark: #111;
+            --gray: #1a1a1a;
+            --gray-light: #888;
+            --white: #fff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--venom);
+            color: var(--black);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-eye {
+            width: 36px;
+            height: 36px;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--white);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        .btn-launch {
+            padding: 10px 24px;
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-launch:hover {
+            background: var(--venom);
+            box-shadow: 0 0 30px var(--venom-glow);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 48px 80px;
+            position: relative;
+        }
+
+        .hero-eye-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin-bottom: 60px;
+        }
+
+        .hero-eye-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--venom-glow) 0%, transparent 70%);
+            animation: glowPulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .hero-eye {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: 20px;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, var(--white) 0%, var(--gray-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-light);
+            font-weight: 300;
+            margin-bottom: 48px;
+            letter-spacing: 1px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 16px 40px;
+            background: var(--venom);
+            color: var(--black);
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 40px var(--venom-dim);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            padding: 16px 40px;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-light);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--gray-light);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 100px 48px;
+            border-top: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 40px;
+            border-right: 1px solid var(--gray);
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--venom) 0%, #7FFF00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Features */
+        .features {
+            padding: 150px 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--gray);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--venom);
+            margin-bottom: 24px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            color: var(--gray-light);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--dark);
+            border: 1px solid var(--gray);
+            border-radius: 16px;
+            padding: 40px;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--venom);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(57, 255, 20, 0.1);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gray);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--venom);
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            color: var(--gray-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Terminal Section */
+        .terminal-section {
+            padding: 150px 48px;
+            background: var(--dark);
+        }
+
+        .terminal-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .terminal-content h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .terminal-content p {
+            color: var(--gray-light);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .terminal-features {
+            list-style: none;
+        }
+
+        .terminal-features li {
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gray-light);
+        }
+
+        .terminal-features li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--venom);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--venom);
+        }
+
+        .terminal-box {
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            padding: 16px 20px;
+            background: var(--gray);
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27c93f; }
+
+        .terminal-body {
+            padding: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 2;
+        }
+
+        .terminal-line {
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-prompt {
+            color: var(--venom);
+        }
+
+        .terminal-command {
+            color: var(--white);
+        }
+
+        .terminal-output {
+            color: var(--gray-light);
+            padding-left: 20px;
+        }
+
+        .terminal-output.success {
+            color: var(--venom);
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--venom);
+            animation: cursorBlink 1s step-end infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes cursorBlink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 150px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 400px;
+            background: radial-gradient(ellipse, var(--venom-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .cta-subtitle {
+            color: var(--gray-light);
+            font-size: 1.2rem;
+            margin-bottom: 48px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px;
+            border-top: 1px solid var(--gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-text {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat {
+                border-right: none;
+                border-bottom: 1px solid var(--gray);
+            }
+
+            .stat:nth-child(3), .stat:nth-child(4) {
+                border-bottom: none;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .terminal-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 24px 60px;
+            }
+
+            .hero-eye-container {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+                letter-spacing: 10px;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat {
+                border-bottom: 1px solid var(--gray);
+            }
+
+            .stat:last-child {
+                border-bottom: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">
+            <svg class="logo-eye" viewBox="0 0 200 200">
+                <defs>
+                    <radialGradient id="irisSmall" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#7FFF00"/>
+                        <stop offset="50%" stop-color="#39FF14"/>
+                        <stop offset="100%" stop-color="#0d5a05"/>
+                    </radialGradient>
+                    <filter id="glowSmall"><feGaussianBlur stdDeviation="2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <ellipse cx="100" cy="100" rx="75" ry="48" fill="#0d0d0d" stroke="#39FF14" stroke-width="3" filter="url(#glowSmall)"/>
+                <ellipse cx="100" cy="100" rx="40" ry="40" fill="url(#irisSmall)"/>
+                <ellipse cx="100" cy="100" rx="7" ry="38" fill="#020202"/>
+            </svg>
+            <span class="logo-text">VENOM</span>
+        </a>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="/bot">Bot</a>
+            <a href="#pricing">Pricing</a>
+            <button class="btn-launch" onclick="window.location='/bot'">Launch App</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-eye-container">
+            <div class="hero-eye-glow"></div>
+            <svg class="hero-eye" id="heroEye" viewBox="0 0 200 200">
+                <defs>
+                    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+                        <feGaussianBlur stdDeviation="2" result="blur1"/>
+                        <feMerge><feMergeNode in="blur1"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <filter id="outerGlow" x="-100%" y="-100%" width="300%" height="300%">
+                        <feGaussianBlur stdDeviation="4"/>
+                        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <filter id="pupilGlow" x="-200%" y="-50%" width="500%" height="200%">
+                        <feGaussianBlur stdDeviation="2"/>
+                        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <radialGradient id="irisGradient" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#7FFF00"/>
+                        <stop offset="25%" stop-color="#39FF14"/>
+                        <stop offset="50%" stop-color="#2abd0f"/>
+                        <stop offset="75%" stop-color="#1a8a0a"/>
+                        <stop offset="100%" stop-color="#0d5a05"/>
+                    </radialGradient>
+                    <radialGradient id="irisInner" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#39FF14" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#39FF14" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="scleraGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#1a1a1a"/>
+                        <stop offset="50%" stop-color="#0a0a0a"/>
+                        <stop offset="100%" stop-color="#1a1a1a"/>
+                    </linearGradient>
+                    <clipPath id="eyeClip">
+                        <ellipse cx="100" cy="100" rx="75" ry="48"/>
+                    </clipPath>
+                    <clipPath id="irisClip">
+                        <ellipse cx="100" cy="100" rx="42" ry="42"/>
+                    </clipPath>
+                </defs>
+
+                <g clip-path="url(#eyeClip)">
+                    <ellipse cx="100" cy="100" rx="75" ry="48" fill="url(#scleraGrad)"/>
+                    <ellipse cx="100" cy="100" rx="70" ry="44" fill="none" stroke="#000" stroke-width="8" opacity="0.5"/>
+                    <ellipse cx="100" cy="100" rx="42" ry="42" fill="url(#irisGradient)" filter="url(#softGlow)"/>
+
+                    <g clip-path="url(#irisClip)" opacity="0.5">
+                        <g stroke="#0a4a05" stroke-width="0.8">
+                            <line x1="100" y1="58" x2="100" y2="78"/>
+                            <line x1="100" y1="122" x2="100" y2="142"/>
+                            <line x1="78" y1="100" x2="58" y2="100"/>
+                            <line x1="122" y1="100" x2="142" y2="100"/>
+                            <line x1="115" y1="72" x2="128" y2="60"/>
+                            <line x1="85" y1="72" x2="72" y2="60"/>
+                            <line x1="115" y1="128" x2="128" y2="140"/>
+                            <line x1="85" y1="128" x2="72" y2="140"/>
+                        </g>
+                        <ellipse cx="100" cy="100" rx="36" ry="36" fill="none" stroke="#2acd10" stroke-width="0.5"/>
+                        <ellipse cx="100" cy="100" rx="28" ry="28" fill="none" stroke="#1a8a0a" stroke-width="0.5"/>
+                    </g>
+
+                    <ellipse cx="100" cy="100" rx="28" ry="28" fill="url(#irisInner)"/>
+
+                    <g id="pupilGroup">
+                        <ellipse cx="100" cy="100" rx="9" ry="42" fill="#000" filter="url(#pupilGlow)"/>
+                        <ellipse cx="100" cy="100" rx="6" ry="40" fill="#020202"/>
+                        <ellipse cx="100" cy="100" rx="3" ry="38" fill="#050505"/>
+                    </g>
+
+                    <ellipse cx="118" cy="78" rx="12" ry="8" fill="#fff" opacity="0.08"/>
+                    <ellipse cx="120" cy="76" rx="6" ry="4" fill="#fff" opacity="0.2"/>
+                    <ellipse cx="122" cy="74" rx="3" ry="2" fill="#fff" opacity="0.5"/>
+
+                    <rect id="eyelidTop" x="0" y="-48" width="200" height="48" fill="#000"/>
+                    <rect id="eyelidBottom" x="0" y="148" width="200" height="48" fill="#000"/>
+                </g>
+
+                <ellipse cx="100" cy="100" rx="75" ry="48" fill="none" stroke="#39FF14" stroke-width="2" filter="url(#outerGlow)"/>
+            </svg>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">VENOM</h1>
+            <p class="hero-subtitle">Strike first. Trade faster. The neural network that never sleeps.</p>
+            <div class="hero-cta">
+                <button class="btn-primary" onclick="window.location='/bot'">Activate VENOM</button>
+                <button class="btn-secondary" onclick="window.location='#features'">See Power</button>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-value">$18.7M</div>
+                <div class="stat-label">Volume Traded</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">3,241</div>
+                <div class="stat-label">Active Hunters</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">6ms</div>
+                <div class="stat-label">Strike Speed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">94.8%</div>
+                <div class="stat-label">Win Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-header">
+            <span class="section-tag">ARSENAL</span>
+            <h2 class="section-title">Engineered to Dominate</h2>
+            <p class="section-subtitle">When others are still clicking, VENOM has already executed. This is precision at neural speed.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Neural Strike Speed</h3>
+                <p class="feature-desc">6ms average execution. Our optimized RPC architecture and priority routing puts you ahead of 99% of traders before they even see the opportunity.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Predator Vision</h3>
+                <p class="feature-desc">AI trained on 50,000+ launches identifies gems in milliseconds. Scan liquidity, holders, contract code—auto-execute before the crowd arrives.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3 class="feature-title">Swarm Intelligence</h3>
+                <p class="feature-desc">Deploy coordinated strategies across unlimited wallets. Distribute positions, manage risk, and scale profits like institutional algorithms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Combat Dashboard</h3>
+                <p class="feature-desc">Track every position in real-time. PnL updates, whale alerts, sentiment shifts—complete battlefield awareness in one terminal view.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">Venom Shield</h3>
+                <p class="feature-desc">Advanced honeypot scanner, rug detection, and liquidity verification. Every trade pre-screened. Sleep knowing your capital is protected.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3 class="feature-title">Quantum Router</h3>
+                <p class="feature-desc">Smart path finding across all Solana DEXs. Raydium, Jupiter, Orca—VENOM finds the best execution price and lowest slippage, every single time.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="terminal-section">
+        <div class="terminal-container">
+            <div class="terminal-content">
+                <h2>Built for Operators</h2>
+                <p>Professional-grade terminal interface. Set parameters once, let the neural network hunt 24/7 while you sleep.</p>
+                <ul class="terminal-features">
+                    <li>Self-learning prediction engine</li>
+                    <li>Microsecond opportunity detection</li>
+                    <li>Zero-latency position tracking</li>
+                    <li>Autonomous profit extraction</li>
+                </ul>
+            </div>
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">venom connect</span>
+                    </div>
+                    <div class="terminal-output success">✓ Connected to Solana mainnet</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">venom bot start --strategy RISKY</span>
+                    </div>
+                    <div class="terminal-output">Initializing trading engine...</div>
+                    <div class="terminal-output success">✓ Bot started successfully</div>
+                    <div class="terminal-output success">✓ Monitoring Pump.fun for opportunities...</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-cursor"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-glow"></div>
+        <div class="cta-content">
+            <h2 class="cta-title">Deploy VENOM Now</h2>
+            <p class="cta-subtitle">3,241 traders already hunting. Don't watch from the sidelines.</p>
+            <button class="btn-primary" onclick="window.location='/bot'">Activate Terminal →</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-left">
+            <svg class="logo-eye" viewBox="0 0 200 200" style="width: 24px; height: 24px;">
+                <defs>
+                    <radialGradient id="irisFooter" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#7FFF00"/>
+                        <stop offset="100%" stop-color="#0d5a05"/>
+                    </radialGradient>
+                </defs>
+                <ellipse cx="100" cy="100" rx="75" ry="48" fill="#0d0d0d" stroke="#39FF14" stroke-width="4"/>
+                <ellipse cx="100" cy="100" rx="40" ry="40" fill="url(#irisFooter)"/>
+                <ellipse cx="100" cy="100" rx="8" ry="38" fill="#020202"/>
+            </svg>
+            <span class="footer-text">© 2025 VENOM Protocol. Strike first, profit faster.</span>
+        </div>
+        <div class="footer-links">
+            <a href="#">Twitter</a>
+            <a href="#">Telegram</a>
+            <a href="#">Discord</a>
+            <a href="/bot">Launch App</a>
+        </div>
+    </footer>
+
+    <script>
+        const heroEye = document.getElementById('heroEye');
+        const pupilGroup = document.getElementById('pupilGroup');
+        const eyelidTop = document.getElementById('eyelidTop');
+        const eyelidBottom = document.getElementById('eyelidBottom');
+
+        // Eye tracking
+        document.addEventListener('mousemove', (e) => {
+            const rect = heroEye.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            const deltaX = (e.clientX - centerX) / 30;
+            const deltaY = (e.clientY - centerY) / 50;
+
+            const maxX = 12;
+            const maxY = 6;
+            const clampedX = Math.max(-maxX, Math.min(maxX, deltaX));
+            const clampedY = Math.max(-maxY, Math.min(maxY, deltaY));
+
+            pupilGroup.style.transform = `translate(${clampedX}px, ${clampedY}px)`;
+        });
+
+        // Blinking
+        function blink() {
+            eyelidTop.style.transition = 'transform 0.1s ease-in-out';
+            eyelidBottom.style.transition = 'transform 0.1s ease-in-out';
+            eyelidTop.style.transform = 'translateY(48px)';
+            eyelidBottom.style.transform = 'translateY(-48px)';
+
+            setTimeout(() => {
+                eyelidTop.style.transform = 'translateY(0)';
+                eyelidBottom.style.transform = 'translateY(0)';
+            }, 100);
+        }
+
+        // Random blinking
+        function randomBlink() {
+            blink();
+            setTimeout(randomBlink, 2500 + Math.random() * 4000);
+        }
+
+        setTimeout(randomBlink, 1500);
+
+        // Click to blink
+        heroEye.addEventListener('click', blink);
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

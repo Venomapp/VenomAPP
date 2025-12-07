@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENOM - Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --venom: #39FF14;
+            --venom-dim: rgba(57, 255, 20, 0.5);
+            --venom-glow: rgba(57, 255, 20, 0.15);
+            --black: #000;
+            --dark: #0a0a0a;
+            --gray-dark: #111;
+            --gray: #1a1a1a;
+            --gray-light: #888;
+            --white: #fff;
+            --red: #ff0051;
+            --yellow: #ffd700;
+            --blue: #00d4ff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        ::selection {
+            background: var(--venom);
+            color: var(--black);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-eye {
+            width: 36px;
+            height: 36px;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--white);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        nav a.active {
+            color: var(--venom);
+        }
+
+        .btn-launch {
+            padding: 10px 24px;
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-launch:hover {
+            background: var(--venom);
+            box-shadow: 0 0 30px var(--venom-glow);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 48px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 60px;
+        }
+
+        /* Sidebar Table of Contents */
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .toc {
+            list-style: none;
+        }
+
+        .toc li {
+            margin-bottom: 12px;
+        }
+
+        .toc a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .toc a:hover,
+        .toc a.active {
+            color: var(--venom);
+            background: rgba(57, 255, 20, 0.05);
+        }
+
+        .toc a i {
+            width: 16px;
+            font-size: 0.85rem;
+        }
+
+        /* Main Content */
+        .docs-content {
+            min-height: 100vh;
+        }
+
+        .docs-header {
+            margin-bottom: 60px;
+        }
+
+        .docs-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--venom) 0%, #7FFF00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .docs-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        /* Documentation Sections */
+        .doc-section {
+            margin-bottom: 80px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--gray);
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gray);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--venom);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .section-content {
+            color: var(--gray-light);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .section-content h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 32px 0 16px;
+        }
+
+        .section-content p {
+            margin-bottom: 16px;
+        }
+
+        .section-content ul,
+        .section-content ol {
+            margin: 16px 0 16px 24px;
+        }
+
+        .section-content li {
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        .section-content strong {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+            transition: all 0.4s ease;
+        }
+
+        .content-card:hover {
+            border-color: var(--venom);
+            box-shadow: 0 20px 60px rgba(57, 255, 20, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--venom);
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: var(--black);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 24px 0;
+        }
+
+        .code-header {
+            background: var(--gray);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--venom);
+            font-weight: 600;
+        }
+
+        .code-copy {
+            padding: 6px 12px;
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            color: var(--venom);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .code-copy:hover {
+            background: var(--venom);
+            color: var(--black);
+        }
+
+        .code-body {
+            padding: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--white);
+            overflow-x: auto;
+        }
+
+        .code-line {
+            display: block;
+            color: var(--gray-light);
+        }
+
+        .code-comment {
+            color: var(--gray-light);
+            opacity: 0.7;
+        }
+
+        .code-keyword {
+            color: #ff79c6;
+        }
+
+        .code-string {
+            color: var(--venom);
+        }
+
+        .code-number {
+            color: #bd93f9;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .alert-info {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: var(--blue);
+        }
+
+        .alert-success {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            color: var(--venom);
+        }
+
+        .alert-warning {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: var(--yellow);
+        }
+
+        .alert-danger {
+            background: rgba(255, 0, 81, 0.1);
+            border: 1px solid rgba(255, 0, 81, 0.3);
+            color: var(--red);
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--venom);
+            padding: 24px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(4px);
+        }
+
+        .feature-item h4 {
+            color: var(--venom);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-item p {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--venom);
+        }
+
+        .faq-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .faq-question i {
+            color: var(--venom);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            color: var(--gray-light);
+            margin-top: 16px;
+            line-height: 1.8;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Plan Comparison */
+        .plan-table {
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 32px 0;
+        }
+
+        .plan-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .plan-table th {
+            background: var(--gray);
+            padding: 20px;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-table td {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray-light);
+        }
+
+        .plan-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .plan-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .plan-name.risky { color: var(--red); }
+        .plan-name.safe { color: var(--venom); }
+        .plan-name.ultra { color: #8a2be2; }
+
+        .check-mark {
+            color: var(--venom);
+            font-size: 1.2rem;
+        }
+
+        .cross-mark {
+            color: var(--red);
+            font-size: 1.2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 32px;
+            background: var(--venom);
+            color: var(--black);
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 40px var(--venom-dim);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                border-bottom: 1px solid var(--gray);
+                padding-bottom: 32px;
+                margin-bottom: 32px;
+            }
+
+            .toc {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .container {
+                padding: 24px 16px;
+            }
+
+            .docs-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-table {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">
+            <svg class="logo-eye" viewBox="0 0 200 200">
+                <defs>
+                    <radialGradient id="irisSmall" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#7FFF00"/>
+                        <stop offset="50%" stop-color="#39FF14"/>
+                        <stop offset="100%" stop-color="#0d5a05"/>
+                    </radialGradient>
+                    <filter id="glowSmall"><feGaussianBlur stdDeviation="2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <ellipse cx="100" cy="100" rx="75" ry="48" fill="#0d0d0d" stroke="#39FF14" stroke-width="3" filter="url(#glowSmall)"/>
+                <ellipse cx="100" cy="100" rx="40" ry="40" fill="url(#irisSmall)"/>
+                <ellipse cx="100" cy="100" rx="7" ry="38" fill="#020202"/>
+            </svg>
+            <span class="logo-text">VENOM</span>
+        </a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/bot">Bot</a>
+            <a href="/admin">Admin</a>
+            <a href="/docs" class="active">Docs</a>
+            <button class="btn-launch" onclick="window.location='/bot'">Launch App</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-title">Contents</div>
+            <ul class="toc">
+                <li><a href="#welcome" class="active"><i class="fas fa-home"></i>Welcome</a></li>
+                <li><a href="#getting-started"><i class="fas fa-rocket"></i>Getting Started</a></li>
+                <li><a href="#how-to-use"><i class="fas fa-play-circle"></i>How to Use</a></li>
+                <li><a href="#token-requirements"><i class="fas fa-coins"></i>Token Requirements</a></li>
+                <li><a href="#features"><i class="fas fa-star"></i>Features</a></li>
+                <li><a href="#api"><i class="fas fa-code"></i>API Reference</a></li>
+                <li><a href="#faq"><i class="fas fa-question-circle"></i>FAQ</a></li>
+                <li><a href="#support"><i class="fas fa-headset"></i>Support</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Documentation Content -->
+        <main class="docs-content">
+            <!-- Header -->
+            <div class="docs-header">
+                <h1 class="docs-title">VENOM Field Manual</h1>
+                <p class="docs-subtitle">
+                    Everything you need to deploy VENOM's neural trading system on Solana.
+                    From first activation to extracting consistent profits—this is your complete tactical guide.
+                </p>
+            </div>
+
+            <!-- Welcome Section -->
+            <section id="welcome" class="doc-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h2 class="section-title">Welcome to VENOM</h2>
+                </div>
+                <div class="section-content">
+                    <p>
+                        <strong>VENOM</strong> is a neural trading system engineered for Solana's fastest markets.
+                        While others manually hunt tokens, VENOM scans thousands per second, identifies high-probability setups,
+                        and executes with institutional-grade speed. This isn't a script—it's a self-optimizing predator.
+                    </p>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-bolt"></i>
+                            Why VENOM Dominates
+                        </div>
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <h4><i class="fas fa-brain"></i>Neural Prediction Engine</h4>
+                                <p>Trained on 50,000+ token launches. Predicts pumps before they happen by analyzing liquidity, holder distribution, and contract patterns</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-tachometer-alt"></i>6ms Strike Speed</h4>
+                                <p>Optimized RPC routing and priority fee intelligence. You're already positioned when manual traders are still loading charts</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-shield-alt"></i>Autonomous Defense</h4>
+                                <p>Pre-trade honeypot detection, dynamic stop-loss, rug pattern recognition. Trades only what passes our multi-layer filter</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-robot"></i>Zero Supervision</h4>
+                                <p>Configure once, deploy forever. VENOM hunts while you sleep, never misses opportunities, never gets emotional</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-chart-line"></i>Combat Dashboard</h4>
+                                <p>Live PnL, position tracking, whale movement alerts. Complete battlefield awareness in real-time</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-wallet"></i>Swarm Coordination</h4>
+                                <p>Unlimited wallet deployment. Scale strategies, distribute risk, execute complex multi-position tactics</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>First Time Operator?</strong><br>
+                            Launch simulation mode instantly—10 virtual SOL, full AI capabilities, zero risk, forever free.
+                            Watch VENOM hunt real tokens with simulated capital. No tokens required to start learning.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Getting Started -->
+            <section id="getting-started" class="doc-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h2 class="section-title">Getting Started</h2>
+                </div>
+                <div class="section-content">
+                    <p>Deploy VENOM in under 5 minutes. Three steps from zero to hunting.</p>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-user-plus"></i>
+                            Step 1: Establish Access
+                        </div>
+                        <ol>
+                            <li>Open the <a href="/bot" style="color: var(--venom);">Command Center</a></li>
+                            <li>Hit <strong>Register</strong></li>
+                            <li>Email + password (6+ characters minimum)</li>
+                            <li><strong>Create Account</strong> → instant activation</li>
+                        </ol>
+
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Auto-Generated Wallet</strong><br>
+                                Your encrypted, non-custodial Solana wallet spawns automatically.
+                                Private keys stay with you. Find your address in the Wallet tab.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-coins"></i>
+                            Step 2: Secure VENOM Tokens (Optional)
+                        </div>
+                        <ol>
+                            <li>Head to <a href="https://pump.fun" target="_blank" style="color: var(--venom);">pump.fun</a></li>
+                            <li>Acquire <strong>10,000,000 VENOM tokens</strong> to unlock live trading</li>
+                            <li>Hold in wallet = perpetual access. Sell = instant revoke</li>
+                            <li>Balance verified automatically on bot activation</li>
+                        </ol>
+
+                        <div class="alert alert-success">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Training Ground Never Expires</strong><br>
+                                Skip tokens entirely. Simulation mode costs nothing, has no time limit, uses full AI.
+                                Perfect for testing strategies risk-free before committing capital.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-wallet"></i>
+                            Step 3: Load Arsenal
+                        </div>
+                        <ol>
+                            <li>Navigate to <strong>Wallet</strong> tab</li>
+                            <li>Copy your VENOM wallet address (click <strong>Copy</strong>)</li>
+                            <li>Send SOL from Phantom, Solflare, or any Solana wallet</li>
+                            <li>Hit <strong>Refresh Balance</strong> to confirm arrival</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-title">Recommended Starting Amounts</span>
+                            </div>
+                            <div class="code-body">
+<span class="code-line"><span class="code-comment">// Minimum for testing</span></span>
+<span class="code-line">Testing: <span class="code-number">0.1</span> SOL</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// Recommended for real trading</span></span>
+<span class="code-line">Real Trading: <span class="code-number">1-5</span> SOL</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// For serious traders</span></span>
+<span class="code-line">Advanced: <span class="code-number">10+</span> SOL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Use -->
+            <section id="how-to-use" class="doc-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h2 class="section-title">How to Use the Bot</h2>
+                </div>
+                <div class="section-content">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-power-off"></i>
+                            Starting the Bot
+                        </div>
+                        <ol>
+                            <li>Check your VENOM token balance (need 10,000,000 tokens for real trading)</li>
+                            <li>Ensure you have sufficient SOL in your wallet for trading</li>
+                            <li>Choose your mode: <strong>Simulation</strong> (virtual money) or <strong>Real</strong> (actual trading)</li>
+                            <li>Click the green <strong>Start Bot</strong> button at the top of the dashboard</li>
+                            <li>The bot will verify your token balance and begin trading automatically</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-title">Bot Status Indicators</span>
+                            </div>
+                            <div class="code-body">
+<span class="code-line"><span style="color: var(--venom);">● RUNNING</span>  - Bot is actively trading</span>
+<span class="code-line"><span style="color: var(--red);">● STOPPED</span>  - Bot is inactive</span>
+<span class="code-line"></span>
+<span class="code-line">Mode: <span class="code-string">SIMULATION</span> or <span class="code-string">REAL</span></span>
+<span class="code-line">Strategy: <span class="code-string">AI PREDICTIONS</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-cog"></i>
+                            Configuring Bot Settings
+                        </div>
+                        <p>Navigate to the <strong>Settings</strong> tab to customize your trading parameters:</p>
+                        <ul>
+                            <li><strong>Take Profit (%):</strong> Automatically sell when profit reaches this percentage (default: 50%)</li>
+                            <li><strong>Stop Loss (%):</strong> Automatically sell to limit losses at this percentage (default: 30%)</li>
+                            <li><strong>Trade Amount (SOL):</strong> Amount of SOL to use per trade (default: 0.1 SOL)</li>
+                            <li><strong>Max Slippage (%):</strong> Maximum acceptable slippage for trades (default: 10%)</li>
+                        </ul>
+
+                        <div class="alert alert-info">
+                            <i class="fas fa-lightbulb"></i>
+                            <div>
+                                <strong>Pro Tip:</strong><br>
+                                Start with conservative settings and gradually adjust based on your risk tolerance
+                                and trading results. Higher take-profit targets = bigger wins but longer hold times.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-chart-line"></i>
+                            Monitoring Performance
+                        </div>
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <h4><i class="fas fa-home"></i>Overview Tab</h4>
+                                <p>View total profit, win rate, trade count, and best trade at a glance</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-terminal"></i>Console Tab</h4>
+                                <p>Real-time logs showing bot activity, trades, and system messages</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-history"></i>Trades Tab</h4>
+                                <p>Complete history of all executed trades with profit/loss details</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-stop-circle"></i>
+                            Stopping the Bot
+                        </div>
+                        <ol>
+                            <li>Click the red <strong>Stop Bot</strong> button</li>
+                            <li>The bot will complete any pending trades and stop monitoring</li>
+                            <li>Your funds remain safe in your wallet</li>
+                            <li>You can restart the bot anytime as long as you hold 10,000,000 VENOM tokens</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Token Requirements -->
+            <section id="token-requirements" class="doc-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h2 class="section-title">Token Requirements</h2>
+                </div>
+                <div class="section-content">
+                    <p>VENOM uses a token-gated access system. Hold VENOM tokens to unlock real trading mode, or use simulation mode for free, forever.</p>
+
+                    <div class="feature-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+                        <div class="content-card">
+                            <div class="card-title">
+                                <i class="fas fa-flask"></i>
+                                Free Simulation Mode
+                            </div>
+                            <p style="color: var(--gray-light); margin-bottom: 20px;">
+                                Test VENOM with virtual funds - no tokens required, no time limits!
+                            </p>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>10 Virtual SOL</strong> for testing
+                                </li>
+                                <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>Unlimited Duration</strong> - no time restrictions
+                                </li>
+                                <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>Full Bot Features</strong> - same AI and analysis
+                                </li>
+                                <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>Risk-Free Learning</strong> - no real money
+                                </li>
+                                <li style="padding: 12px 0;">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>Zero Tokens Required</strong>
+                                </li>
+                            </ul>
+                            <div style="margin-top: 24px; padding: 16px; background: rgba(57, 255, 20, 0.1); border-radius: 8px; text-align: center;">
+                                <div style="font-size: 2rem; font-weight: 700; color: var(--venom);">FREE</div>
+                                <div style="color: var(--gray-light); font-size: 0.9rem;">Always Available</div>
+                            </div>
+                        </div>
+
+                        <div class="content-card" style="border: 2px solid var(--venom); position: relative;">
+                            <div style="position: absolute; top: -12px; right: 20px; background: var(--venom); color: var(--black); padding: 4px 16px; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">
+                                PREMIUM
+                            </div>
+                            <div class="card-title">
+                                <i class="fas fa-rocket"></i>
+                                Real Trading Mode
+                            </div>
+                            <p style="color: var(--gray-light); margin-bottom: 20px;">
+                                Execute real trades on Solana with live funds and keep all profits!
+                            </p>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>Real Trading</strong> with actual SOL
+                                </li>
+                                <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>Advanced AI</strong> - 50,000+ token training
+                                </li>
+                                <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>Lightning Speed</strong> - sub-10ms execution
+                                </li>
+                                <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>24/7 Trading</strong> - automated operation
+                                </li>
+                                <li style="padding: 12px 0;">
+                                    <i class="fas fa-check" style="color: var(--venom); margin-right: 12px;"></i>
+                                    <strong>Keep 100% Profits</strong> - no fees
+                                </li>
+                            </ul>
+                            <div style="margin-top: 24px; padding: 16px; background: rgba(57, 255, 20, 0.1); border: 2px solid var(--venom); border-radius: 8px; text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--venom);">10,000,000 VENOM</div>
+                                <div style="color: var(--gray-light); font-size: 0.9rem; margin-top: 4px;">Hold to Maintain Access</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card" style="margin-top: 32px;">
+                        <div class="card-title">
+                            <i class="fas fa-star"></i>
+                            Benefits of Holding VENOM Tokens
+                        </div>
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <h4><i class="fas fa-unlock"></i>Unlimited Access</h4>
+                                <p>Trade 24/7 with no subscription renewals or time limits</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-chart-line"></i>Token Appreciation</h4>
+                                <p>Benefit from potential VENOM token price increases</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-users"></i>Community Access</h4>
+                                <p>Join exclusive VENOM holder channels and groups</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4><i class="fas fa-gift"></i>Future Benefits</h4>
+                                <p>Early access to new features and upgrades</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card" style="margin-top: 32px;">
+                        <div class="card-title">
+                            <i class="fas fa-shopping-cart"></i>
+                            How to Get VENOM Tokens
+                        </div>
+                        <ol>
+                            <li>Visit <a href="https://pump.fun" target="_blank" style="color: var(--venom); font-weight: 600;">pump.fun</a></li>
+                            <li>Search for <strong>VENOM</strong> token</li>
+                            <li>Purchase at least <strong>10,000,000 VENOM</strong> tokens</li>
+                            <li>Keep tokens in your wallet to maintain bot access</li>
+                            <li>Start trading immediately - access is verified automatically!</li>
+                        </ol>
+
+                        <div class="alert alert-warning" style="margin-top: 20px;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <strong>Important:</strong><br>
+                                If you sell your VENOM tokens below 10,000,000, you'll lose access to real trading mode.
+                                You can always buy more tokens to restore access. Simulation mode remains free forever!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success" style="margin-top: 32px;">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Try Before You Buy</strong><br>
+                            Start with free simulation mode to see VENOM in action with 10 virtual SOL.
+                            When you're ready to trade for real, purchase your VENOM tokens and unlock real trading mode instantly!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="doc-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h2 class="section-title">Key Features</h2>
+                </div>
+                <div class="section-content">
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-brain"></i>
+                            AI-Powered Trading Intelligence
+                        </div>
+                        <p>
+                            VENOM's machine learning model is trained on tens of thousands of historical token launches,
+                            analyzing patterns, market sentiment, liquidity flows, and whale movements to predict
+                            which tokens will pump. The AI continuously learns and adapts to market conditions.
+                        </p>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-shield-alt"></i>
+                            Advanced Risk Protection
+                        </div>
+                        <ul>
+                            <li><strong>Honeypot Detection:</strong> Automatically scans contract code to detect scam tokens</li>
+                            <li><strong>Liquidity Analysis:</strong> Verifies sufficient liquidity before trading</li>
+                            <li><strong>Rug Pull Protection:</strong> Monitors for suspicious LP removals and ownership transfers</li>
+                            <li><strong>Smart Stop-Loss:</strong> Automatically exits positions to limit losses</li>
+                            <li><strong>Take-Profit Management:</strong> Locks in profits at predefined targets</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Ultra-Fast Execution
+                        </div>
+                        <p>
+                            Speed is everything in crypto trading. VENOM uses optimized RPC connections and
+                            intelligent priority fee management to ensure your trades execute in under 10ms.
+                            Be first to buy new launches and capture maximum profits.
+                        </p>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-chart-bar"></i>
+                            Real-Time Analytics Dashboard
+                        </div>
+                        <p>
+                            Monitor everything in real-time: active trades, profit/loss, win rate, trade history,
+                            wallet balance, and bot console logs. All data updates live so you're always informed
+                            about your trading performance.
+                        </p>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-wallet"></i>
+                            Multi-Wallet Architecture
+                        </div>
+                        <p>
+                            Coordinate trading strategies across multiple wallets for optimal position sizing,
+                            risk distribution, and profit maximization. Each wallet can run independent strategies
+                            or work together as a coordinated trading system.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Reference -->
+            <section id="api" class="doc-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h2 class="section-title">API Reference</h2>
+                </div>
+                <div class="section-content">
+                    <p>
+                        VENOM provides a RESTful API for advanced users who want to integrate the bot with their
+                        own applications or build custom trading strategies.
+                    </p>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-key"></i>
+                            Authentication
+                        </div>
+                        <p>All API requests require authentication using a Bearer token obtained from login.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-title">POST /api/auth/login</span>
+                                <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-body">
+<span class="code-line">{</span>
+<span class="code-line">  <span class="code-string">"email"</span>: <span class="code-string">"user@example.com"</span>,</span>
+<span class="code-line">  <span class="code-string">"password"</span>: <span class="code-string">"your_password"</span></span>
+<span class="code-line">}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-robot"></i>
+                            Bot Control
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-title">POST /api/bot/start</span>
+                                <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-body">
+<span class="code-line"><span class="code-comment">// Start the trading bot</span></span>
+<span class="code-line"><span class="code-keyword">Headers:</span> Authorization: Bearer {token}</span>
+<span class="code-line"></span>
+<span class="code-line">{</span>
+<span class="code-line">  <span class="code-string">"mode"</span>: <span class="code-string">"real"</span> <span class="code-comment">// or "simulation"</span></span>
+<span class="code-line">}</span>
+                            </div>
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-title">POST /api/bot/stop</span>
+                                <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-body">
+<span class="code-line"><span class="code-comment">// Stop the trading bot</span></span>
+<span class="code-line"><span class="code-keyword">Headers:</span> Authorization: Bearer {token}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-title">
+                            <i class="fas fa-wallet"></i>
+                            Wallet Operations
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-title">GET /api/wallet/balance</span>
+                                <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-body">
+<span class="code-line"><span class="code-comment">// Get current wallet balance</span></span>
+<span class="code-line"><span class="code-keyword">Headers:</span> Authorization: Bearer {token}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// Response:</span></span>
+<span class="code-line">{</span>
+<span class="code-line">  <span class="code-string">"success"</span>: <span class="code-keyword">true</span>,</span>
+<span class="code-line">  <span class="code-string">"balance"</span>: <span class="code-number">2.5</span></span>
+<span class="code-line">}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <i class="fas fa-lock"></i>
+                        <div>
+                            <strong>Security Notice</strong><br>
+                            Never share your API token with anyone. Keep it secure and use HTTPS for all requests.
+                            Rotate your tokens regularly by logging out and back in.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq" class="doc-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                </div>
+                <div class="section-content">
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            Is VENOM safe? Can you access my funds?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Absolutely safe. VENOM uses a non-custodial architecture—your wallet, your keys, your control.
+                            We never have access to your private keys or funds. Period. The bot operates on your behalf but cannot
+                            move money without your wallet's permission. Additional protections: AES-256 encryption for stored keys,
+                            honeypot scanner blocks scam tokens, liquidity verification prevents rug pulls, automated stop-loss limits
+                            downside risk. You can withdraw at any time to any address you control.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            How much profit can VENOM generate?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Returns depend on market volatility, your risk settings, and capital deployed. VENOM's AI targets
+                            high-probability setups with 2-50x potential depending on your take-profit configuration. Our community
+                            reports everything from consistent daily gains to explosive 100x catches on early gem detection.
+                            Remember: crypto is volatile. Past performance ≠ future results. Start small, scale smart, never risk
+                            what you can't afford to lose.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            What's the difference between Simulation and Real mode?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <strong>Simulation mode:</strong> 10 virtual SOL, unlimited duration, zero risk. VENOM hunts real tokens
+                            but executes simulated trades—perfect for learning the system without capital at stake.
+                            <strong>Real mode:</strong> Your actual SOL executes live on-chain trades. Requires 10M VENOM tokens.
+                            Real profits, real risk. We recommend mastering simulation first, then deploying capital once you understand
+                            the strategies and risk controls.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            How many VENOM tokens do I need?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            You need exactly <strong>10,000,000 VENOM tokens</strong> to unlock real trading mode. As long as you
+                            hold this amount in your wallet, you have unlimited access to the bot. If your balance drops below
+                            this threshold, you'll lose access to real trading but can still use simulation mode for free.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            Where can I buy VENOM tokens?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            VENOM tokens are available on <a href="https://pump.fun" target="_blank" style="color: var(--venom);">pump.fun</a>.
+                            Simply search for "VENOM" on the platform, connect your Solana wallet, and purchase at least 10,000,000 tokens.
+                            Once the tokens are in your wallet, bot access is granted automatically!
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            Is simulation mode really free forever?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes—completely free, forever, with zero catch. No time limits, no trial periods, no "upgrade required"
+                            nag screens. You get 10 virtual SOL, full access to VENOM's AI prediction engine, real-time market
+                            scanning, and complete strategy testing. It's genuinely unlimited because we want you to master the
+                            system risk-free before committing capital. When you're ready to trade for real, grab 10M VENOM tokens
+                            and unlock live mode. But training ground? Yours forever.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            What happens if I sell my tokens?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            If you sell your VENOM tokens and your balance drops below 10,000,000, you'll immediately lose
+                            access to real trading mode. However, simulation mode remains available for free. You can regain
+                            access anytime by purchasing more tokens to bring your balance back above 10,000,000.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            Can I use the bot without tokens?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! You can use simulation mode without any VENOM tokens. Simulation mode gives you full access
+                            to the bot's AI and features with 10 virtual SOL. To unlock real trading with actual funds, you'll
+                            need to hold 10,000,000 VENOM tokens in your wallet.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            What happens if the bot makes a bad trade?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            VENOM includes automatic stop-loss protection that will exit losing trades before they reach
+                            your configured loss threshold (default 30%). While no trading system is perfect, our AI is
+                            designed to maximize winning trades and minimize losses. You can also adjust stop-loss
+                            settings to match your risk tolerance.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            How do I withdraw my profits?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            All your trading profits stay in your personal wallet. You can withdraw at any time by
+                            sending SOL from your VENOM wallet to any other Solana address using Phantom, Solflare,
+                            or any wallet that supports Solana. Your wallet, your keys, your control.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            Does VENOM work 24/7?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! Once you start the bot, it runs continuously 24/7, monitoring new token launches and
+                            executing trades even while you sleep. The bot never needs breaks and won't miss opportunities.
+                            You can stop it anytime and restart whenever you want.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Support -->
+            <section id="support" class="doc-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h2 class="section-title">Support & Contact</h2>
+                </div>
+                <div class="section-content">
+                    <p>Need help? We're here for you 24/7. Choose your preferred support channel:</p>
+
+                    <div class="feature-grid">
+                        <div class="content-card">
+                            <div class="card-title">
+                                <i class="fab fa-telegram"></i>
+                                Telegram Community
+                            </div>
+                            <p>Join our active community of traders for instant support, tips, and market discussions.</p>
+                            <a href="#" class="btn" style="margin-top: 16px;">
+                                <i class="fab fa-telegram"></i>Join Telegram
+                            </a>
+                        </div>
+
+                        <div class="content-card">
+                            <div class="card-title">
+                                <i class="fab fa-discord"></i>
+                                Discord Server
+                            </div>
+                            <p>Get help from our support team and connect with other VENOM users in real-time.</p>
+                            <a href="#" class="btn btn-secondary" style="margin-top: 16px;">
+                                <i class="fab fa-discord"></i>Join Discord
+                            </a>
+                        </div>
+
+                        <div class="content-card">
+                            <div class="card-title">
+                                <i class="fab fa-twitter"></i>
+                                Twitter Updates
+                            </div>
+                            <p>Follow us for the latest updates, announcements, and trading insights.</p>
+                            <a href="#" class="btn btn-secondary" style="margin-top: 16px;">
+                                <i class="fab fa-twitter"></i>Follow Us
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="content-card" style="margin-top: 32px;">
+                        <div class="card-title">
+                            <i class="fas fa-envelope"></i>
+                            Email Support
+                        </div>
+                        <p>For account issues, token questions, or technical problems, email us at:</p>
+                        <div style="margin-top: 16px; padding: 16px; background: var(--gray); border-radius: 8px; font-family: 'JetBrains Mono', monospace; color: var(--venom);">
+                            support@venombot.com
+                        </div>
+                        <div class="alert alert-info" style="margin-top: 16px;">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Response Time</strong><br>
+                                We aim to respond to all support requests within 24-48 hours. VENOM token holders
+                                receive priority support with faster response times.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success" style="margin-top: 32px;">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <strong>Ready to Start Trading?</strong><br>
+                            Join thousands of traders already using VENOM to capture alpha in the Solana ecosystem.
+                            Try our free simulation mode or get your VENOM tokens to start real trading now!
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 32px;">
+                        <a href="/bot" class="btn" style="font-size: 1.1rem; padding: 18px 48px;">
+                            <i class="fas fa-rocket"></i>Launch VENOM Now
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Smooth scroll for table of contents
+        document.querySelectorAll('.toc a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    // Update active link
+                    document.querySelectorAll('.toc a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Highlight current section in TOC on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.doc-section');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.toc a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // FAQ toggle
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+
+        // Code copy function
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block').querySelector('.code-body');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.style.background = 'var(--venom)';
+                button.style.color = 'var(--black)';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                    button.style.color = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

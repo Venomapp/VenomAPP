@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENOM - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --venom: #39FF14;
+            --venom-dim: rgba(57, 255, 20, 0.5);
+            --venom-glow: rgba(57, 255, 20, 0.15);
+            --black: #000;
+            --dark: #0a0a0a;
+            --gray-dark: #111;
+            --gray: #1a1a1a;
+            --gray-light: #888;
+            --white: #fff;
+            --red: #ff0051;
+            --yellow: #ffd700;
+            --blue: #00d4ff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        ::selection {
+            background: var(--venom);
+            color: var(--black);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-eye {
+            width: 36px;
+            height: 36px;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--white);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        nav a.active {
+            color: var(--venom);
+        }
+
+        .btn-launch {
+            padding: 10px 24px;
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-launch:hover {
+            background: var(--venom);
+            box-shadow: 0 0 30px var(--venom-glow);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 48px;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--venom);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(57, 255, 20, 0.1);
+        }
+
+        .stat-card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-light);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--venom);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+        }
+
+        /* Details Cards */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .detail-card {
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .detail-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .metric-value {
+            color: var(--white);
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-running {
+            background: rgba(57, 255, 20, 0.2);
+            color: var(--venom);
+            border: 1px solid var(--venom);
+        }
+
+        .status-running::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--venom);
+            border-radius: 50%;
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        .status-stopped {
+            background: rgba(255, 0, 81, 0.2);
+            color: var(--red);
+            border: 1px solid var(--red);
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--venom); }
+            50% { opacity: 0.5; box-shadow: 0 0 5px var(--venom); }
+        }
+
+        /* Bot List */
+        .bot-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .bot-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--venom);
+            padding: 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .bot-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: var(--venom);
+        }
+
+        .bot-user {
+            font-weight: 600;
+            color: var(--venom);
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .bot-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bot-uptime {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+        }
+
+        .bot-signals {
+            color: var(--venom);
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 28px;
+            background: var(--venom);
+            color: var(--black);
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 40px var(--venom-dim);
+            transform: translateY(-2px);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-light);
+        }
+
+        /* Auto-refresh notice */
+        .auto-refresh {
+            text-align: center;
+            color: var(--yellow);
+            font-size: 0.85rem;
+            margin-top: 40px;
+            padding: 16px;
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .container {
+                padding: 24px 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">
+            <svg class="logo-eye" viewBox="0 0 200 200">
+                <defs>
+                    <radialGradient id="irisSmall" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#7FFF00"/>
+                        <stop offset="50%" stop-color="#39FF14"/>
+                        <stop offset="100%" stop-color="#0d5a05"/>
+                    </radialGradient>
+                    <filter id="glowSmall"><feGaussianBlur stdDeviation="2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <ellipse cx="100" cy="100" rx="75" ry="48" fill="#0d0d0d" stroke="#39FF14" stroke-width="3" filter="url(#glowSmall)"/>
+                <ellipse cx="100" cy="100" rx="40" ry="40" fill="url(#irisSmall)"/>
+                <ellipse cx="100" cy="100" rx="7" ry="38" fill="#020202"/>
+            </svg>
+            <span class="logo-text">VENOM</span>
+        </a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/bot">Bot</a>
+            <a href="/admin" class="active">Admin</a>
+            <a href="/docs">Docs</a>
+            <button class="btn-launch" onclick="window.location='/bot'">Dashboard</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Admin Dashboard</h1>
+            <button class="btn" onclick="loadStats()">
+                <i class="fas fa-sync-alt"></i>Refresh
+            </button>
+        </div>
+
+        <!-- System Status -->
+        <h2 class="section-title">
+            <i class="fas fa-server"></i> System Status
+        </h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-title">Active Bots</div>
+                <div class="stat-value" id="activeBots">-</div>
+                <div class="stat-label" id="capacityStatus">- / - slots</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-title">Tokens Analyzed</div>
+                <div class="stat-value" id="tokensAnalyzed">-</div>
+                <div class="stat-label">Total Processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-title">Signals Sent</div>
+                <div class="stat-value" id="signalsSent">-</div>
+                <div class="stat-label">Trading Signals</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-title">Architecture</div>
+                <div class="stat-value" style="font-size: 1.2rem;" id="architecture">-</div>
+                <div class="stat-label">System Type</div>
+            </div>
+        </div>
+
+        <!-- Feed & Engine Stats -->
+        <h2 class="section-title">
+            <i class="fas fa-chart-line"></i> Performance Metrics
+        </h2>
+        <div class="details-grid">
+            <div class="detail-card">
+                <h3 class="detail-card-title">
+                    <i class="fas fa-wifi"></i>
+                    WebSocket Feed
+                </h3>
+                <div class="metric-row">
+                    <span class="metric-label">Status:</span>
+                    <span class="metric-value">
+                        <span id="feedStatus" class="status-badge status-stopped">UNKNOWN</span>
+                    </span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Subscribers:</span>
+                    <span class="metric-value" id="feedSubscribers">-</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Tokens Received:</span>
+                    <span class="metric-value" id="feedTokens">-</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Uptime:</span>
+                    <span class="metric-value" id="feedUptime">-</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Tokens/Min:</span>
+                    <span class="metric-value" id="feedRate">-</span>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3 class="detail-card-title">
+                    <i class="fas fa-cogs"></i>
+                    Trading Engine
+                </h3>
+                <div class="metric-row">
+                    <span class="metric-label">Active Bots:</span>
+                    <span class="metric-value" id="engineBots">-</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Tokens Analyzed:</span>
+                    <span class="metric-value" id="engineTokens">-</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Signals Sent:</span>
+                    <span class="metric-value" id="engineSignals">-</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Max Capacity:</span>
+                    <span class="metric-value" id="maxCapacity">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Bots List -->
+        <h2 class="section-title">
+            <i class="fas fa-robot"></i> Active Bots Details
+        </h2>
+        <div class="detail-card">
+            <div id="botsList" class="bot-list">
+                <div style="text-align: center; padding: 40px; opacity: 0.5; color: var(--gray-light);">
+                    <i class="fas fa-robot" style="font-size: 3rem; opacity: 0.3; display: block; margin-bottom: 16px;"></i>
+                    No active bots
+                </div>
+            </div>
+        </div>
+
+        <!-- Auto-refresh notice -->
+        <div class="auto-refresh">
+            <i class="fas fa-sync-alt"></i> Auto-refresh every 5 seconds
+        </div>
+    </div>
+
+    <script>
+        // Fetch capacity info
+        async function fetchCapacity() {
+            try {
+                const response = await fetch('/api/admin/capacity');
+                const data = await response.json();
+                return data.success ? data : null;
+            } catch (error) {
+                console.error('Error fetching capacity:', error);
+                return null;
+            }
+        }
+
+        // Load stats from API
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/admin/stats');
+                const data = await response.json();
+
+                if (data.success) {
+                    const stats = data.stats;
+
+                    // Main stats
+                    document.getElementById('activeBots').textContent = stats.active_bots || 0;
+                    document.getElementById('architecture').textContent = stats.architecture || 'N/A';
+
+                    // Capacity status
+                    const capacity = await fetchCapacity();
+                    if (capacity) {
+                        const maxBots = capacity.limits?.max_concurrent_bots || 200;
+                        const currentBots = capacity.capacity?.current_bots || 0;
+                        const percentUsed = capacity.capacity?.percent_used || 0;
+                        const status = capacity.capacity?.status || 'UNKNOWN';
+
+                        let statusColor = 'var(--venom)';
+                        if (status === 'WARNING') statusColor = 'var(--yellow)';
+                        if (status === 'FULL') statusColor = 'var(--red)';
+
+                        document.getElementById('capacityStatus').innerHTML =
+                            `<span style="color: ${statusColor}">${currentBots} / ${maxBots} slots (${percentUsed.toFixed(1)}%)</span>`;
+                    }
+
+                    // Feed stats
+                    if (stats.feed_stats) {
+                        const feed = stats.feed_stats;
+                        document.getElementById('feedStatus').textContent = feed.is_running ? 'RUNNING' : 'STOPPED';
+                        document.getElementById('feedStatus').className = feed.is_running ? 'status-badge status-running' : 'status-badge status-stopped';
+                        document.getElementById('feedSubscribers').textContent = feed.subscribers || 0;
+                        document.getElementById('feedTokens').textContent = feed.tokens_received || 0;
+                        document.getElementById('feedUptime').textContent = formatUptime(feed.uptime_seconds || 0);
+                        document.getElementById('feedRate').textContent = (feed.tokens_per_minute || 0).toFixed(1);
+                    }
+
+                    // Engine stats
+                    if (stats.engine_stats) {
+                        const engine = stats.engine_stats;
+                        document.getElementById('engineBots').textContent = engine.active_bots || 0;
+                        document.getElementById('engineTokens').textContent = engine.tokens_analyzed || 0;
+                        document.getElementById('engineSignals').textContent = engine.signals_sent || 0;
+                        document.getElementById('tokensAnalyzed').textContent = engine.tokens_analyzed || 0;
+                        document.getElementById('signalsSent').textContent = engine.signals_sent || 0;
+
+                        // Max capacity
+                        document.getElementById('maxCapacity').textContent = stats.max_capacity || 'N/A';
+
+                        // Bot list
+                        if (engine.bots && engine.bots.length > 0) {
+                            let botsHtml = '';
+                            engine.bots.forEach(bot => {
+                                botsHtml += `
+                                    <div class="bot-item">
+                                        <div class="bot-user">User ${bot.user_id}</div>
+                                        <div class="bot-details">
+                                            <div class="bot-uptime">
+                                                <i class="fas fa-clock"></i> Uptime: ${formatUptime(bot.uptime)}
+                                            </div>
+                                            <div class="bot-signals">
+                                                ${bot.signals_received} signals
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                            document.getElementById('botsList').innerHTML = botsHtml;
+                        } else {
+                            document.getElementById('botsList').innerHTML = `
+                                <div style="text-align: center; padding: 40px; opacity: 0.5; color: var(--gray-light);">
+                                    <i class="fas fa-robot" style="font-size: 3rem; opacity: 0.3; display: block; margin-bottom: 16px;"></i>
+                                    No active bots
+                                </div>
+                            `;
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        function formatUptime(seconds) {
+            if (!seconds) return '0s';
+
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+
+            if (hours > 0) {
+                return `${hours}h ${minutes}m`;
+            } else if (minutes > 0) {
+                return `${minutes}m ${secs}s`;
+            } else {
+                return `${secs}s`;
+            }
+        }
+
+        // Load stats on page load
+        loadStats();
+
+        // Auto-refresh every 5 seconds
+        setInterval(loadStats, 5000);
+    </script>
+</body>
+</html>
